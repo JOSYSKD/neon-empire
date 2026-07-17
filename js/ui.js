@@ -101,7 +101,21 @@
       tabBar,
       refs.panels.attr, refs.panels.up, refs.panels.prest, refs.panels.ach
     ]));
+    // Footer: manuelles Speichern + Zurücksetzen (praktisch fürs Testen)
+    var footer = el('footer', { class: 'foot' }, [
+      el('button', { class: 'foot-link', onclick: function () { G.save(); toast('💾', 'Gespeichert', 'Dein Fortschritt ist gesichert'); } }, ['💾 Speichern']),
+      el('span', { class: 'foot-sep' }, ['·']),
+      el('button', { class: 'foot-link danger', onclick: function () {
+        if (confirm('Wirklich ALLES zurücksetzen?\n\nChips, Attraktionen, Upgrades, Diamanten und Erfolge gehen verloren.')) {
+          G.reset(); showTab('attr'); toast('🗑️', 'Zurückgesetzt', 'Frischer Start — viel Erfolg!');
+        }
+      } }, ['🗑️ Zurücksetzen']),
+      el('span', { class: 'foot-sep' }, ['·']),
+      el('span', { class: 'foot-v' }, ['NEON EMPIRE · v1.0'])
+    ]);
+
     refs.toastLayer = el('div', { class: 'toast-layer' });
+    root.querySelector('.wrap').appendChild(footer);
     root.appendChild(refs.toastLayer);
 
     showTab('attr');
